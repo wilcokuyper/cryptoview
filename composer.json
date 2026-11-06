@@ -5,25 +5,23 @@
     "description": "An app for monitoring your crypto assets",
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.5",
         "ext-json": "*",
-        "laravel/framework": "^12.0",
-        "laravel/passport": "^12.0",
-        "laravel/sanctum": "^4.0",
+        "laravel/framework": "^13.0",
         "laravel/socialite": "^5.0",
-        "laravel/tinker": "^2.10.1",
+        "laravel/tinker": "^3.0",
         "predis/predis": "^2.3",
         "socialiteproviders/facebook": "^4.1"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^3.9",
+        "barryvdh/laravel-debugbar": "^4.0",
         "fakerphp/faker": "^1.23",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^11.5.3"
+        "phpunit/phpunit": "^12.0"
     },
     "autoload": {
         "psr-4": {
@@ -41,10 +39,6 @@
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
-        ],
-        "post-install-cmd": [
-            "echo \"$OAUTH_PUBLIC_KEY\" > storage/oauth-public.key",
-            "echo \"$OAUTH_PRIVATE_KEY\" > storage/oauth-private.key"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
