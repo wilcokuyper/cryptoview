@@ -1,12 +1,16 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-DcoXPl8p.css",
+    "file": "assets/app-DK2vCbzq.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/Components/Dashboard/index.jsx": {
-    "file": "assets/index-S2Z6UY9Y.js",
-    "name": "index",
+    "file": "assets/Dashboard-DWo-5YEO.js",
+    "name": "Dashboard",
     "src": "resources/js/Components/Dashboard/index.jsx",
     "isDynamicEntry": true,
     "imports": [
@@ -14,8 +18,8 @@
     ]
   },
   "resources/js/Components/Login/index.jsx": {
-    "file": "assets/index-CxbT37CS.js",
-    "name": "index",
+    "file": "assets/Login-DJ30p433.js",
+    "name": "Login",
     "src": "resources/js/Components/Login/index.jsx",
     "isDynamicEntry": true,
     "imports": [
@@ -23,7 +27,7 @@
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-HYJRHV8e.js",
+    "file": "assets/app-C-nijOur.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
