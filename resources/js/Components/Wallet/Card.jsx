@@ -6,6 +6,7 @@ import Animated from './Animated';
 import { Sparklines, SparklinesLine, SparklinesSpots } from 'react-sparklines';
 import { FaEdit, FaTrash } from "react-icons/fa";
 import useHistoricalData from '../../hooks/useHistoricalData';
+import PriceChange from './PriceChange';
 
 const formatDate = (dateString) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -15,7 +16,7 @@ const formatDate = (dateString) => {
     });
 };
 
-const Card = ({ values, price, handleEditItem, handleDeleteItem }) => {
+const Card = ({ values, price, change, handleEditItem, handleDeleteItem }) => {
     const { id, currency, amount, updated_at } = values;
     const { data: historicalData, loading: historicalDataLoading } = useHistoricalData(currency);
     const totalValue = price * amount;
@@ -101,6 +102,9 @@ const Card = ({ values, price, handleEditItem, handleDeleteItem }) => {
                             {numeral(price).format('0,0.00')}
                         </span>
                     </Animated>
+                    <div className="mt-1">
+                        <PriceChange percent={change} />
+                    </div>
                 </div>
                 <div className="text-right">
                     <p className="text-xs text-gray-400 dark:text-gray-500 mb-0.5">Total Value</p>
@@ -118,6 +122,7 @@ const Card = ({ values, price, handleEditItem, handleDeleteItem }) => {
 Card.propTypes = {
     values: PropTypes.object,
     price: PropTypes.number,
+    change: PropTypes.number,
     handleDeleteItem: PropTypes.func,
     handleEditItem: PropTypes.func
 };
