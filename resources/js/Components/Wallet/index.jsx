@@ -3,7 +3,7 @@ import { useEffect, useMemo, useCallback } from 'react';
 import numeral from 'numeral';
 import useCurrencyStore from '../../stores/currencyStore';
 import useWalletStore from '../../stores/walletStore';
-import { calculateTotalValue } from '../../utils/priceUtils';
+import { calculateTotalValue, calculatePortfolioChange } from '../../utils/priceUtils';
 import { PRICE_REFRESH_INTERVAL } from '../../constants/intervals';
 import CardView from './CardView';
 import ListView from './ListView';
@@ -27,11 +27,17 @@ const Wallet = ({ handleAddItem, handleEditItem, list }) => {
         [assets, prices]
     );
 
+    const totalChange = useMemo(
+        () => calculatePortfolioChange(assets, prices),
+        [assets, prices]
+    );
+
     return list ? (
         <ListView
             items={assets}
             prices={prices}
             total={numeral(totalValue).format('0,0.00')}
+            totalChange={totalChange}
             onAddItem={handleAddItem}
             onDeleteItem={handleDeleteItem}
             onEditItem={handleEditItem}
@@ -41,6 +47,7 @@ const Wallet = ({ handleAddItem, handleEditItem, list }) => {
             items={assets}
             prices={prices}
             total={numeral(totalValue).format('0,0.00')}
+            totalChange={totalChange}
             onAddItem={handleAddItem}
             onDeleteItem={handleDeleteItem}
             onEditItem={handleEditItem}

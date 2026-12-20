@@ -2,15 +2,27 @@ import PropTypes from 'prop-types';
 import { AnimatePresence } from 'motion/react';
 import List from './List';
 import { FaPlus } from "react-icons/fa";
-import { getPriceForCurrency } from '../../utils/priceUtils';
+import { getPriceForCurrency, getChangeForCurrency } from '../../utils/priceUtils';
+import PriceChange from './PriceChange';
 
-const ListView = ({ onAddItem, onDeleteItem, onEditItem, items, prices, total }) => {
+const ListView = ({ onAddItem, onDeleteItem, onEditItem, items, prices, total, totalChange }) => {
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between">
                 <div>
                     <span className="text-sm text-gray-500 dark:text-gray-400">Total Portfolio Value</span>
-                    <p className="text-2xl font-bold text-gray-900 dark:text-white">{total}</p>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <p className="text-2xl font-bold text-gray-900 dark:text-white">{total}</p>
+                        {totalChange && (
+                            <PriceChange
+                                percent={totalChange.percent}
+                                absolute={totalChange.absolute}
+                                size="md"
+                                label="24h"
+                                partial={!totalChange.complete}
+                            />
+                        )}
+                    </div>
                 </div>
                 <button
                     className="inline-flex items-center gap-2 px-5 py-2.5 min-h-11 bg-primary text-white font-medium rounded-xl hover:bg-primary-hover shadow-sm transition-colors duration-150"
@@ -31,6 +43,9 @@ const ListView = ({ onAddItem, onDeleteItem, onEditItem, items, prices, total })
                                 </th>
                                 <th scope="col" className="px-2 sm:px-4 lg:px-6 py-3 sm:py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                                     Price
+                                </th>
+                                <th scope="col" className="hidden sm:table-cell px-2 sm:px-4 lg:px-6 py-3 sm:py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                    24h
                                 </th>
                                 <th scope="col" className="px-2 sm:px-4 lg:px-6 py-3 sm:py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                                     Holdings
@@ -53,6 +68,7 @@ const ListView = ({ onAddItem, onDeleteItem, onEditItem, items, prices, total })
                                         key={item.id}
                                         values={item}
                                         price={getPriceForCurrency(item.currency, prices)}
+                                        change={getChangeForCurrency(item.currency, prices)}
                                         handleEditItem={onEditItem}
                                         handleDeleteItem={onDeleteItem}
                                         isEven={index % 2 === 1}
@@ -91,6 +107,11 @@ ListView.propTypes = {
     items: PropTypes.array,
     prices: PropTypes.array,
     total: PropTypes.string,
+    totalChange: PropTypes.shape({
+        absolute: PropTypes.number,
+        percent: PropTypes.number,
+        complete: PropTypes.bool,
+    }),
 };
 
 export default ListView;

@@ -2,15 +2,27 @@ import PropTypes from 'prop-types';
 import { AnimatePresence } from 'motion/react';
 import Card from './Card';
 import { FaPlus } from "react-icons/fa";
-import { getPriceForCurrency } from '../../utils/priceUtils';
+import { getPriceForCurrency, getChangeForCurrency } from '../../utils/priceUtils';
+import PriceChange from './PriceChange';
 
-const CardView = ({ onAddItem, onDeleteItem, onEditItem, items, prices, total }) => {
+const CardView = ({ onAddItem, onDeleteItem, onEditItem, items, prices, total, totalChange }) => {
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
                 <div>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mb-0.5">Total Portfolio Value</p>
-                    <p className="text-2xl font-bold text-gray-900 dark:text-white">{total}</p>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <p className="text-2xl font-bold text-gray-900 dark:text-white">{total}</p>
+                        {totalChange && (
+                            <PriceChange
+                                percent={totalChange.percent}
+                                absolute={totalChange.absolute}
+                                size="md"
+                                label="24h"
+                                partial={!totalChange.complete}
+                            />
+                        )}
+                    </div>
                 </div>
                 <button
                     className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-primary text-white font-medium rounded-xl hover:bg-primary-hover shadow-sm transition-colors duration-150"
@@ -27,7 +39,8 @@ const CardView = ({ onAddItem, onDeleteItem, onEditItem, items, prices, total })
                         <Card
                             key={item.id}
                             values={item}
-                            price={getPriceForCurrency(item.currency, prices)}
+                                price={getPriceForCurrency(item.currency, prices)}
+                            change={getChangeForCurrency(item.currency, prices)}
                             handleEditItem={onEditItem}
                             handleDeleteItem={onDeleteItem}
                         />
@@ -62,6 +75,11 @@ CardView.propTypes = {
     items: PropTypes.array,
     prices: PropTypes.array,
     total: PropTypes.string,
+    totalChange: PropTypes.shape({
+        absolute: PropTypes.number,
+        percent: PropTypes.number,
+        complete: PropTypes.bool,
+    }),
 };
 
 export default CardView;

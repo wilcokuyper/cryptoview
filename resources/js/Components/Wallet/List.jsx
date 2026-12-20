@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import numeral from 'numeral';
 import Animated from './Animated';
 import { FaEdit, FaTrash } from "react-icons/fa";
+import PriceChange from './PriceChange';
 
 const formatDate = (dateString) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -13,7 +14,7 @@ const formatDate = (dateString) => {
     });
 };
 
-const List = ({ values, price, handleEditItem, handleDeleteItem, isEven }) => {
+const List = ({ values, price, change, handleEditItem, handleDeleteItem, isEven }) => {
     const { id, currency, amount, updated_at } = values;
     const totalValue = price * amount;
     const shouldReduceMotion = useReducedMotion();
@@ -45,6 +46,9 @@ const List = ({ values, price, handleEditItem, handleDeleteItem, isEven }) => {
                 <Animated value={price}>
                     <span className="font-medium text-xs sm:text-sm text-gray-900 dark:text-white">{numeral(price).format('0,0.00')}</span>
                 </Animated>
+            </td>
+            <td className="hidden sm:table-cell px-2 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap text-right">
+                <PriceChange percent={change} />
             </td>
             <td className="px-2 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap text-right text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                 {numeral(amount).format('0,0.0000')}
@@ -82,6 +86,7 @@ const List = ({ values, price, handleEditItem, handleDeleteItem, isEven }) => {
 List.propTypes = {
     values: PropTypes.object,
     price: PropTypes.number,
+    change: PropTypes.number,
     handleDeleteItem: PropTypes.func,
     handleEditItem: PropTypes.func,
     isEven: PropTypes.bool
